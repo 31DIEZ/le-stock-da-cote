@@ -1,26 +1,50 @@
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { NOM_SITE } from "@/lib/site";
 
 const liens = [
-  { href: "/#fonctionnement", libelle: "Comment ça marche" },
+  { href: "/#fonctionnement", libelle: "Le parcours" },
   { href: "/#pour-qui", libelle: "Pour qui" },
   { href: "/#zone", libelle: "Zone & matières" },
 ];
 
 export default function EnTeteSite() {
+  const [solide, setSolide] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolide(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-anthracite/10 bg-fond/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-[var(--dur-base)] ${
+        solide
+          ? "border-b border-anthracite/10 bg-fond/80 backdrop-blur-md"
+          : "border-b border-transparent"
+      }`}
+    >
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 py-3.5 md:px-10">
         <Link href="/" className="shrink-0" aria-label={NOM_SITE}>
-          <img src="/logo.webp" alt={NOM_SITE} className="h-11 w-auto sm:h-12" />
+          <img
+            src={solide ? "/logo.webp" : "/logo-blanc.webp"}
+            alt={NOM_SITE}
+            className="h-10 w-auto sm:h-11"
+          />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav
+          className={`hidden items-center gap-9 md:flex ${
+            solide ? "text-anthracite/70" : "text-creme/80"
+          }`}
+        >
           {liens.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-anthracite/70 transition-colors duration-[var(--dur-fast)] hover:text-anthracite"
+              className="lien-nav text-[0.8rem] font-medium uppercase tracking-[0.12em]"
             >
               {l.libelle}
             </a>
@@ -29,9 +53,13 @@ export default function EnTeteSite() {
 
         <a
           href="/#inscription"
-          className="shrink-0 rounded-full bg-encre px-5 py-2.5 text-sm font-semibold text-creme transition-[filter,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:brightness-110"
+          className={`shrink-0 rounded-full px-5 py-2.5 text-[0.8rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-[var(--dur-base)] ${
+            solide
+              ? "bg-encre text-creme hover:bg-anthracite"
+              : "bg-brand text-encre hover:brightness-105"
+          }`}
         >
-          Rejoindre la liste
+          Liste d’attente
         </a>
       </div>
     </header>

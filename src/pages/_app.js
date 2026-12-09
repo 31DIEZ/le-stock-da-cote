@@ -1,17 +1,19 @@
 import { useEffect } from "react";
-import { Space_Grotesk, Hanken_Grotesk } from "next/font/google";
+import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { MotionConfig } from "framer-motion";
+import Lenis from "lenis";
 import "@/styles/globals.css";
-import BandeauPrototype from "@/components/cadre/BandeauPrototype";
 import EnTeteSite from "@/components/cadre/EnTeteSite";
 import PiedDePageSite from "@/components/cadre/PiedDePageSite";
 
-// Titres : grotesque géométrique anguleux, en écho au « S » isométrique du logo.
-const titre = Space_Grotesk({
+// Titres : serif à fort contraste, caractère éditorial/craft.
+const titre = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700", "900"],
+  style: ["normal", "italic"],
   variable: "--police-titre",
 });
-// Texte : grotesque sobre et lisible.
+// Texte : grotesque net et neutre.
 const texte = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -19,35 +21,57 @@ const texte = Hanken_Grotesk({
 });
 
 export default function App({ Component, pageProps }) {
-  // Reveal au scroll : un seul observer pour tout le site.
   useEffect(() => {
-    const cibles = document.querySelectorAll("[data-reveal]");
-    if (!cibles.length) return;
-    const obs = new IntersectionObserver(
-      (entrees) => {
-        entrees.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("est-visible");
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
-    );
-    cibles.forEach((c) => obs.observe(c));
-    return () => obs.disconnect();
+    const reduit = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let lenis;
+    let raf;
+    if (!reduit) {
+      lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+      const boucle = (t) => {
+        lenis.raf(t);
+        raf = requestAnimationFrame(boucle);
+      };
+      raf = requestAnimationFrame(boucle);
+    }
+
+    // Ancres internes : défilement doux avec décalage sous l'en-tête.
+    const onClick = (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a) return;
+      const href = a.getAttribute("href");
+      const id = href.split("#")[1];
+      if (!id) return;
+      const cible = document.getElementById(id);
+      if (!cible) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(cible, { offset: -72, duration: 1.1 });
+      else cible.scrollIntoView({ behavior: "smooth" });
+      history.replaceState(null, "", `#${id}`);
+    };
+    document.addEventListener("click", onClick);
+
+    return () => {
+      document.removeEventListener("click", onClick);
+      if (raf) cancelAnimationFrame(raf);
+      if (lenis) lenis.destroy();
+    };
   }, []);
 
   return (
-    <div
-      className={`${titre.variable} ${texte.variable} flex min-h-screen flex-col bg-fond font-texte text-anthracite antialiased`}
-    >
-      <BandeauPrototype />
-      <EnTeteSite />
-      <main className="flex-1">
-        <Component {...pageProps} />
-      </main>
-      <PiedDePageSite />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`${titre.variable} ${texte.variable} flex min-h-screen flex-col bg-fond font-texte text-anthracite`}
+      >
+        <div className="grain" aria-hidden="true" />
+        <EnTeteSite />
+        <main className="flex-1">
+          <Component {...pageProps} />
+        </main>
+        <PiedDePageSite />
+      </div>
+    </MotionConfig>
   );
 }

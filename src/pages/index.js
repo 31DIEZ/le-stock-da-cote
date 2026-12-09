@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import Head from "next/head";
 import HeroOffre from "@/components/landing/HeroOffre";
+import Marquee from "@/components/landing/Marquee";
 import Manifeste from "@/components/landing/Manifeste";
 import EtapesFonctionnement from "@/components/landing/EtapesFonctionnement";
 import PourQui from "@/components/landing/PourQui";
+import BandeauCitation from "@/components/landing/BandeauCitation";
 import ZoneEtMatieres from "@/components/landing/ZoneEtMatieres";
 import SectionInscription from "@/components/landing/SectionInscription";
 import { enregistrerEvenement } from "@/lib/suiviEvenements";
@@ -23,9 +25,11 @@ export default function Accueil() {
         />
       </Head>
       <HeroOffre />
+      <Marquee />
       <Manifeste />
       <EtapesFonctionnement />
       <PourQui />
+      <BandeauCitation />
       <ZoneEtMatieres />
       <SectionInscription />
     </>

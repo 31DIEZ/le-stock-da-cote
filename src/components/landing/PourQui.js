@@ -1,9 +1,13 @@
+import Reveal from "@/components/motion/Reveal";
+import Parallax from "@/components/motion/Parallax";
+
 const profils = [
   {
+    num: "01",
     cote: "Côté vendeur",
-    titre: "Vous vendez des chutes ou des surplus",
+    titre: "Vous avez des chutes ou des surplus",
     image: "/img/bois.jpg",
-    alt: "Planches de bois brut empilées en atelier",
+    alt: "Sciages de bois brut empilés en atelier",
     points: [
       "Transformez des matières inutilisées en revenus",
       "Libérez de l’espace dans votre atelier",
@@ -12,10 +16,11 @@ const profils = [
     ],
   },
   {
+    num: "02",
     cote: "Côté acheteur",
-    titre: "Vous achetez des matières premières",
+    titre: "Vous cherchez de la matière première",
     image: "/img/metal.jpg",
-    alt: "Tôles et plaques de métal stockées en entrepôt",
+    alt: "Métaux bruts collectés pour réemploi",
     points: [
       "Accédez à des matières souvent moins chères que le neuf",
       "Trouvez de nouveaux fournisseurs locaux",
@@ -28,56 +33,68 @@ const profils = [
 export default function PourQui() {
   return (
     <section id="pour-qui" className="bg-fond">
-      <div className="mx-auto max-w-6xl px-5 py-24 md:py-28">
-        <div data-reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-dark">
-            Pour qui
+      <div className="mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-36">
+        <Reveal className="mb-20 max-w-2xl md:mb-28">
+          <p className="mb-5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-brand-fort">
+            (03) — Pour qui
           </p>
-          <h2 className="mt-4 font-titre text-3xl font-bold tracking-tight text-anthracite sm:text-5xl">
-            Deux ateliers, un même flux de matière
+          <h2 className="font-titre text-[clamp(2.2rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.02em] text-anthracite">
+            Deux ateliers,
+            <br />
+            <span className="italic">un même flux de matière.</span>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-anthracite/70">
+          <p className="mt-6 text-lg leading-relaxed text-anthracite/65">
             Menuiseries, charpenteries, chaudronneries, tôleries, ateliers
             d’usinage, artisans du bois et du métal.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 space-y-16 md:space-y-24">
+        <div className="space-y-24 md:space-y-36">
           {profils.map((p, i) => (
             <div
-              key={p.titre}
-              data-reveal
-              className={`grid items-center gap-8 md:grid-cols-2 md:gap-14 ${
-                i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-              }`}
+              key={p.num}
+              className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16"
             >
-              <div className="overflow-hidden rounded-lg">
-                <img
-                  src={p.image}
-                  alt={p.alt}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:scale-[1.03]"
-                />
-              </div>
+              <Reveal
+                y={40}
+                className={i % 2 === 1 ? "md:order-2" : ""}
+              >
+                <Parallax className="h-[360px] w-full rounded-sm sm:h-[460px] md:h-[560px]">
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    className="h-full w-full object-cover"
+                  />
+                </Parallax>
+              </Reveal>
 
-              <div>
-                <p className="font-titre text-sm font-semibold uppercase tracking-[0.15em] text-brand-dark">
-                  {p.cote}
-                </p>
-                <h3 className="mt-3 font-titre text-2xl font-bold text-anthracite sm:text-3xl">
+              <Reveal delay={0.1} className={i % 2 === 1 ? "md:order-1" : ""}>
+                <div className="flex items-baseline gap-4">
+                  <span className="chiffres font-titre text-4xl font-medium text-brand-fort">
+                    {p.num}
+                  </span>
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-anthracite/50">
+                    {p.cote}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-titre text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.08] tracking-[-0.01em] text-anthracite">
                   {p.titre}
                 </h3>
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-8 divide-y divide-anthracite/10 border-y border-anthracite/10">
                   {p.points.map((pt) => (
-                    <li key={pt} className="flex gap-3 text-anthracite/80">
+                    <li
+                      key={pt}
+                      className="flex items-center gap-4 py-3.5 text-anthracite/80"
+                    >
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-px w-5 shrink-0 bg-brand-dark"
+                        className="h-px w-6 shrink-0 bg-brand-fort"
                       />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             </div>
           ))}
         </div>

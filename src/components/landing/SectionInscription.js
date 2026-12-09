@@ -1,28 +1,28 @@
+import Reveal from "@/components/motion/Reveal";
 import FormulaireInscription from "./FormulaireInscription";
 
 export default function SectionInscription() {
   return (
-    <section id="inscription" className="bg-encre text-creme">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2 md:items-center md:gap-16 md:py-28">
-        <div data-reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Liste d’attente
+    <section id="inscription" className="bg-brand text-encre">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-14 px-5 py-28 md:grid-cols-2 md:items-center md:gap-20 md:px-10 md:py-36">
+        <Reveal>
+          <p className="mb-5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-encre/60">
+            (05) — Liste d’attente
           </p>
-          <h2 className="mt-4 font-titre text-3xl font-bold tracking-tight sm:text-5xl">
+          <h2 className="font-titre text-[clamp(2.3rem,5.5vw,5rem)] font-medium leading-[0.98] tracking-[-0.02em]">
             Premiers informés,
             <br />
-            premiers servis
+            <span className="italic">premiers servis.</span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-creme/70">
-            Laissez votre e-mail professionnel pour être prévenu dès
-            l’ouverture du service dans votre zone. Deux minutes, aucun
-            engagement.
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-encre/75">
+            Laissez votre e-mail professionnel pour être prévenu dès l’ouverture
+            du service dans votre zone. Deux minutes, aucun engagement.
           </p>
-        </div>
+        </Reveal>
 
-        <div data-reveal style={{ transitionDelay: "100ms" }}>
+        <Reveal delay={0.12} y={40}>
           <FormulaireInscription />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

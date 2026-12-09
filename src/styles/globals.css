@@ -1,42 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  /* Marque — vert du logo */
+  /* Marque */
   --brand: #a0c868;
-  --brand-dark: #6f9a3a;
+  --brand-fort: #7aa33f;
 
-  /* Neutres chauds (matière / papier / atelier) */
-  --encre: #26251f; /* sections sombres */
-  --anthracite: #33322c; /* texte courant */
-  --fond: #f3efe6; /* fond papier */
-  --creme: #faf8f2; /* cartes claires */
+  /* Neutres chauds — atelier, matière, papier kraft */
+  --noir: #141309;
+  --encre: #1c1a10;
+  --anthracite: #2a2820;
+  --fond: #e9e2d1;
+  --creme: #f4efe3;
 
-  /* Motion — une seule échelle pour tout le site */
-  --dur-fast: 150ms;
-  --dur-base: 300ms;
-  --dur-slow: 700ms;
+  /* Motion — échelle unique */
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 
   color-scheme: light;
 }
 
 @theme inline {
   --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
+  --color-brand-fort: var(--brand-fort);
+  --color-noir: var(--noir);
   --color-encre: var(--encre);
   --color-anthracite: var(--anthracite);
   --color-fond: var(--fond);
   --color-creme: var(--creme);
-  --font-titre: var(--police-titre), sans-serif;
-  --font-texte: var(--police-texte), sans-serif;
+  --font-titre: var(--police-titre), Georgia, serif;
+  --font-texte: var(--police-texte), system-ui, sans-serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 html {
   scroll-behavior: smooth;
 }
+/* Lenis gère le scroll quand il est actif */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
 
 body {
   background: var(--fond);
+  color: var(--anthracite);
+  font-family: var(--font-texte);
 }
 
 ::selection {
@@ -44,17 +68,52 @@ body {
   color: var(--encre);
 }
 
-/* Reveal au scroll — système unique, respecte reduced-motion */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity var(--dur-slow) var(--ease-out),
-      transform var(--dur-slow) var(--ease-out);
-    will-change: opacity, transform;
+/* Grain : texture fine sur tout le site, posée au-dessus */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Titres : chiffres tabulaires pour les index/compteurs */
+.chiffres {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Soulignement animé des liens de nav */
+.lien-nav {
+  position: relative;
+}
+.lien-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.lien-nav:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
   }
-  [data-reveal].est-visible {
-    opacity: 1;
-    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
