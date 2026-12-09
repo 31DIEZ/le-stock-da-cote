@@ -1,0 +1,25 @@
+<svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chutes de bois et de métal">
+  <!-- Visuel de remplacement sobre, aux couleurs de la charte.
+       Remplace-le par le vrai visuel de la charte quand tu l'as. -->
+  <rect width="440" height="400" fill="#f4f9ec"/>
+  <!-- pile de bois -->
+  <g transform="translate(40,150)">
+    <rect x="0" y="120" width="180" height="26" rx="4" fill="#c9a66b"/>
+    <rect x="12" y="92" width="168" height="26" rx="4" fill="#d8b87f"/>
+    <rect x="4" y="64" width="176" height="26" rx="4" fill="#c9a66b"/>
+    <rect x="18" y="36" width="150" height="26" rx="4" fill="#d8b87f"/>
+    <rect x="8" y="8" width="164" height="26" rx="4" fill="#c9a66b"/>
+  </g>
+  <!-- plaques de métal -->
+  <g transform="translate(250,120)">
+    <rect x="0" y="150" width="150" height="20" rx="3" fill="#3c3c3b"/>
+    <rect x="0" y="118" width="150" height="20" rx="3" fill="#565654"/>
+    <rect x="0" y="86" width="150" height="20" rx="3" fill="#3c3c3b"/>
+    <rect x="30" y="20" width="18" height="86" rx="3" fill="#565654"/>
+    <rect x="58" y="20" width="18" height="86" rx="3" fill="#3c3c3b"/>
+    <rect x="86" y="20" width="18" height="86" rx="3" fill="#565654"/>
+  </g>
+  <!-- accent flux circulaire -->
+  <path d="M210 90 q110 -40 170 30" fill="none" stroke="#a3cb6e" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <circle cx="384" cy="124" r="9" fill="#a3cb6e"/>
+</svg>
