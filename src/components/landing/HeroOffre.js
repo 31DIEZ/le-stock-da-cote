@@ -35,12 +35,11 @@ export default function HeroOffre() {
           </p>
         </div>
         <div>
-          {/* Visuel décoratif : remplace par le visuel de la charte si besoin */}
+          {/* Photo libre de droits (Pexels). Remplaçable par un visuel de la charte. */}
           <img
-            src="/plan-de-travail-4.svg"
-            alt=""
-            aria-hidden="true"
-            className="mx-auto h-auto w-full max-w-md"
+            src="/img/hero.jpg"
+            alt="Matières premières brutes stockées en atelier, prêtes à être réemployées"
+            className="h-72 w-full rounded-xl object-cover shadow-sm sm:h-96 lg:h-[32rem]"
           />
         </div>
       </div>

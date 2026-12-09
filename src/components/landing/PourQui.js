@@ -1,6 +1,8 @@
 const profils = [
   {
     titre: "Vous vendez des chutes ou des surplus",
+    image: "/img/bois.jpg",
+    alt: "Planches de bois brut empilées en atelier",
     points: [
       "Transformez des matières inutilisées en revenus",
       "Libérez de l’espace dans votre atelier",
@@ -10,6 +12,8 @@ const profils = [
   },
   {
     titre: "Vous achetez des matières premières",
+    image: "/img/metal.jpg",
+    alt: "Tôles et plaques de métal stockées en entrepôt",
     points: [
       "Accédez à des matières potentiellement moins chères que le neuf",
       "Trouvez de nouveaux fournisseurs locaux",
@@ -33,7 +37,13 @@ export default function PourQui() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {profils.map((p) => (
-            <div key={p.titre} className="rounded-lg bg-fond p-6">
+            <div key={p.titre} className="overflow-hidden rounded-lg bg-fond">
+              <img
+                src={p.image}
+                alt={p.alt}
+                className="h-48 w-full object-cover"
+              />
+              <div className="p-6">
               <h3 className="font-titre text-lg font-bold">{p.titre}</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {p.points.map((pt) => (
@@ -43,6 +53,7 @@ export default function PourQui() {
                   </li>
                 ))}
               </ul>
+              </div>
             </div>
           ))}
         </div>
