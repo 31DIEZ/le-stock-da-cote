@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Head from "next/head";
 import HeroOffre from "@/components/landing/HeroOffre";
+import Manifeste from "@/components/landing/Manifeste";
 import EtapesFonctionnement from "@/components/landing/EtapesFonctionnement";
 import PourQui from "@/components/landing/PourQui";
 import ZoneEtMatieres from "@/components/landing/ZoneEtMatieres";
@@ -22,6 +23,7 @@ export default function Accueil() {
         />
       </Head>
       <HeroOffre />
+      <Manifeste />
       <EtapesFonctionnement />
       <PourQui />
       <ZoneEtMatieres />

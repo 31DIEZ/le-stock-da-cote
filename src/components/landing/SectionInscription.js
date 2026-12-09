@@ -2,15 +2,28 @@ import FormulaireInscription from "./FormulaireInscription";
 
 export default function SectionInscription() {
   return (
-    <section id="inscription" className="mx-auto max-w-2xl px-4 py-14">
-      <h2 className="text-center font-titre text-2xl font-bold sm:text-3xl">
-        Rejoignez la liste d’attente
-      </h2>
-      <p className="mb-8 mt-3 text-center">
-        Soyez parmi les premiers professionnels informés de l’ouverture du
-        service dans votre zone.
-      </p>
-      <FormulaireInscription />
+    <section id="inscription" className="bg-encre text-creme">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2 md:items-center md:gap-16 md:py-28">
+        <div data-reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+            Liste d’attente
+          </p>
+          <h2 className="mt-4 font-titre text-3xl font-bold tracking-tight sm:text-5xl">
+            Premiers informés,
+            <br />
+            premiers servis
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-creme/70">
+            Laissez votre e-mail professionnel pour être prévenu dès
+            l’ouverture du service dans votre zone. Deux minutes, aucun
+            engagement.
+          </p>
+        </div>
+
+        <div data-reveal style={{ transitionDelay: "100ms" }}>
+          <FormulaireInscription />
+        </div>
+      </div>
     </section>
   );
 }

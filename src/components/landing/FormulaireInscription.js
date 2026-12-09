@@ -4,7 +4,9 @@ import { EMAIL_CONTACT } from "@/lib/site";
 import { enregistrerEvenement } from "@/lib/suiviEvenements";
 
 const champ =
-  "w-full rounded-md border border-anthracite/20 bg-white px-3 py-2 text-sm";
+  "w-full rounded-md border border-anthracite/15 bg-white px-3.5 py-2.5 text-sm text-anthracite outline-none transition-[border-color,box-shadow] duration-[var(--dur-fast)] focus:border-brand-dark focus:ring-2 focus:ring-brand/40";
+
+const label = "mb-1.5 block text-sm font-medium text-anthracite";
 
 export default function FormulaireInscription() {
   const [f, setF] = useState({
@@ -47,11 +49,15 @@ export default function FormulaireInscription() {
 
   if (termine) {
     return (
-      <div role="status" className="rounded-lg bg-white p-6 text-center shadow-sm">
-        <p className="font-titre text-xl font-bold">Merci, c’est noté !</p>
-        <p className="mt-2 text-sm">
-          Vous êtes sur la liste d’attente. Nous vous contacterons à
-          l’ouverture du service dans votre zone.
+      <div
+        role="status"
+        className="rounded-xl bg-creme p-8 text-center text-anthracite shadow-xl"
+      >
+        <span className="font-titre text-5xl font-bold text-brand-dark">✓</span>
+        <p className="mt-4 font-titre text-2xl font-bold">Merci, c’est noté !</p>
+        <p className="mt-3 leading-relaxed text-anthracite/70">
+          Vous êtes sur la liste d’attente. Nous vous contacterons à l’ouverture
+          du service dans votre zone.
         </p>
       </div>
     );
@@ -60,10 +66,10 @@ export default function FormulaireInscription() {
   return (
     <form
       onSubmit={soumettre}
-      className="space-y-4 rounded-lg bg-white p-6 shadow-sm"
+      className="space-y-5 rounded-xl bg-creme p-6 shadow-xl sm:p-8"
     >
       <div>
-        <label htmlFor="email" className="mb-1 block text-sm font-medium">
+        <label htmlFor="email" className={label}>
           Adresse e-mail professionnelle
         </label>
         <input
@@ -72,15 +78,16 @@ export default function FormulaireInscription() {
           type="email"
           required
           autoComplete="email"
+          placeholder="nom@entreprise.fr"
           value={f.email}
           onChange={maj}
           className={champ}
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="role" className="mb-1 block text-sm font-medium">
+          <label htmlFor="role" className={label}>
             Votre profil
           </label>
           <select
@@ -100,7 +107,7 @@ export default function FormulaireInscription() {
           </select>
         </div>
         <div>
-          <label htmlFor="secteur" className="mb-1 block text-sm font-medium">
+          <label htmlFor="secteur" className={label}>
             Votre secteur
           </label>
           <select
@@ -122,7 +129,10 @@ export default function FormulaireInscription() {
       </div>
 
       {/* Champ piège anti-robot, invisible pour les humains */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+      >
         <label htmlFor="siteWeb">Ne pas remplir</label>
         <input
           id="siteWeb"
@@ -134,13 +144,13 @@ export default function FormulaireInscription() {
         />
       </div>
 
-      <label className="flex items-start gap-3 text-xs">
+      <label className="flex items-start gap-3 text-xs leading-relaxed text-anthracite/70">
         <input
           type="checkbox"
           checked={consentement}
           onChange={(e) => setConsentement(e.target.checked)}
           required
-          className="mt-0.5"
+          className="mt-0.5 accent-brand-dark"
         />
         <span>
           J’accepte que mon adresse e-mail soit utilisée pour me tenir informé
@@ -151,7 +161,10 @@ export default function FormulaireInscription() {
       </label>
 
       {erreur && (
-        <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="rounded-md border-l-2 border-anthracite bg-anthracite/5 px-3 py-2.5 text-sm text-anthracite"
+        >
           {erreur}
         </p>
       )}
@@ -159,7 +172,7 @@ export default function FormulaireInscription() {
       <button
         type="submit"
         disabled={envoi}
-        className="w-full rounded-md bg-brand px-6 py-3 font-semibold text-anthracite hover:brightness-95 disabled:opacity-60"
+        className="w-full rounded-full bg-brand px-6 py-3.5 font-semibold text-encre transition-[filter,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:brightness-105 hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-60"
       >
         {envoi ? "Envoi en cours…" : "Rejoindre la liste d’attente"}
       </button>
